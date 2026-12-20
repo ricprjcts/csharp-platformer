@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dvw8irinqvod5"]
+
+[ext_resource type="Script" uid="uid://dwfteihf256p" path="res://src/test/dummy/Dummy.cs" id="1_0x4if"]
+[ext_resource type="Texture2D" uid="uid://ddo2ojk8cuk7d" path="res://assets/icon.svg" id="1_etxos"]
+[ext_resource type="PackedScene" uid="uid://b1whoekgiu86n" path="res://src/hitbox/hitbox.tscn" id="2_osn6r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqj2n"]
+size = Vector2(20, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgh54"]
+size = Vector2(20, 33)
+
+[node name="Dummy" type="CharacterBody2D" unique_id=1489068674]
+collision_layer = 4
+script = ExtResource("1_0x4if")
+Iframes = 0.2
+KnockbackFriction = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=628418306]
+position = Vector2(0, -16.5)
+scale = Vector2(0.15625, 0.2578125)
+texture = ExtResource("1_etxos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1804794653]
+position = Vector2(0, -16.5)
+shape = SubResource("RectangleShape2D_sqj2n")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="Hitbox" parent="." unique_id=501583327 node_paths=PackedStringArray("_parent") instance=ExtResource("2_osn6r")]
+_parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=571890278]
+position = Vector2(0, -16.5)
+shape = SubResource("RectangleShape2D_cgh54")
+debug_color = Color(0, 0.6, 0.69803923, 0)
